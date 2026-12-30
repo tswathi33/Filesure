@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIN &amp; LLPIN Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">FS</span>
+        <div>
+          <h1>CIN &amp; LLPIN Checker</h1>
+          <p class="subtitle">Validate and decode Indian company &amp; LLP identifiers instantly</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card input-card">
+      <div class="label-row">
+        <label for="idInput">Paste CINs or LLPINs (one per line)</label>
+        <span id="lineCount" class="muted">0 entries</span>
+      </div>
+
+      <textarea
+        id="idInput"
+        rows="6"
+        placeholder="Example:&#10;L17110MH1973PLC019786&#10;U72900KA2021PTC145678&#10;AAA-1234"
+        spellcheck="false"
+      ></textarea>
+
+      <div class="actions">
+        <button id="checkBtn" class="btn btn-primary" type="button">Check Numbers</button>
+        <button id="sampleBtn" class="btn btn-secondary" type="button">Load Samples</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="summarySection" class="summary-grid hidden" aria-label="Validation summary">
+      <div class="stat-card">
+        <span class="stat-label">Total</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat-card stat-valid">
+        <span class="stat-label">Valid</span>
+        <strong id="validCount">0</strong>
+      </div>
+      <div class="stat-card stat-invalid">
+        <span class="stat-label">Invalid</span>
+        <strong id="invalidCount">0</strong>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="card results-card hidden">
+      <div class="results-header">
+        <h2>Results</h2>
+        <div class="export-actions">
+          <button id="copyBtn" class="btn btn-secondary btn-sm" type="button">Copy Results</button>
+          <button id="csvBtn" class="btn btn-secondary btn-sm" type="button">Download CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Input</th>
+              <th>Status</th>
+              <th>Entity</th>
+              <th>Listing</th>
+              <th>State</th>
+              <th>Year</th>
+              <th>Company Type</th>
+              <th>Details / Issue</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      Note: This tool validates structure and decodes standard MCA format fields (CIN/LLPIN). It does not query live MCA registration records.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
